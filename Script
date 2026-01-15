@@ -1,0 +1,71 @@
+-- [[ DRAGON SPEED HUB - BOTÃO ARRASTÁVEL ]] --
+local Player = game:GetService("Players").LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+
+-- Limpeza de UI anterior
+if Player.PlayerGui:FindFirstChild("DragonSpeedV2") then Player.PlayerGui.DragonSpeedV2:Destroy() end
+
+local ScreenGui = Instance.new("ScreenGui", Player.PlayerGui)
+ScreenGui.Name = "DragonSpeedV2"
+ScreenGui.ResetOnSpawn = false
+
+-- ÍCONE MÓVEL (Arraste com o dedo)
+local ToggleBtn = Instance.new("ImageButton", ScreenGui)
+ToggleBtn.Name = "DragonIcon"
+ToggleBtn.Size = UDim2.new(0, 65, 0, 65)
+ToggleBtn.Position = UDim2.new(0, 10, 0.4, 0)
+ToggleBtn.Image = "rbxassetid://86404437712811" -- Sua imagem
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 127)
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true -- Ativa a função de mover o botão
+Instance.new("UICorner", ToggleBtn)
+
+-- PAINEL PRINCIPAL
+local Main = Instance.new("Frame", ScreenGui)
+Main.Size = UDim2.new(0, 300, 0, 220)
+Main.Position = UDim2.new(0.5, -150, 0.5, -110)
+Main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Main.Visible = false
+Main.Active = true
+Main.Draggable = true
+Instance.new("UICorner", Main)
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    Main.Visible = not Main.Visible
+end)
+
+-- TÍTULO
+local Title = Instance.new("TextLabel", Main)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Text = "DRAGON SPEED SUPREME"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.BackgroundColor3 = Color3.fromRGB(0, 255, 127)
+Title.Font = Enum.Font.GothamBold
+Instance.new("UICorner", Title)
+
+-- INPUT DE VELOCIDADE
+local SpeedInput = Instance.new("TextBox", Main)
+SpeedInput.Size = UDim2.new(0, 260, 0, 50)
+SpeedInput.Position = UDim2.new(0.07, 0, 0.3, 0)
+SpeedInput.PlaceholderText = "Velocidade (Ex: 1000)"
+SpeedInput.Text = "16"
+SpeedInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+SpeedInput.TextColor3 = Color3.new(0, 1, 0)
+SpeedInput.Font = Enum.Font.GothamBold
+SpeedInput.TextScaled = true
+Instance.new("UICorner", SpeedInput)
+
+-- BOTÃO ATIVAR
+local ActionBtn = Instance.new("TextButton", Main)
+ActionBtn.Size = UDim2.new(0, 260, 0, 50)
+ActionBtn.Position = UDim2.new(0.07, 0, 0.65, 0)
+ActionBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+ActionBtn.Text = "DEFINIR VELOCIDADE"
+ActionBtn.TextColor3 = Color3.new(1, 1, 1)
+ActionBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", ActionBtn)
+
+ActionBtn.MouseButton1Click:Connect(function()
+    local val = tonumber(SpeedInput.Text) or 16
+    Player.Character.Humanoid.WalkSpeed = val
+end)
